@@ -1,0 +1,49 @@
+[project]
+name = "softspoken"
+version = "0.1.0"
+description = "Offline push-to-talk dictation for Windows: hold a key, speak, and the text appears at your cursor. Runs NVIDIA Parakeet locally on the CPU."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Usman Sajid" }]
+requires-python = ">=3.12,<3.13"
+keywords = ["dictation", "speech-to-text", "voice-typing", "offline", "parakeet", "sherpa-onnx", "windows"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "numpy>=2.0",
+    "sherpa-onnx>=2.0.4",
+    "sounddevice>=0.5",
+    "pystray>=0.19",
+    "pillow>=11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/UsmanSajid313/softspoken"
+Issues = "https://github.com/UsmanSajid313/softspoken/issues"
+Releases = "https://github.com/UsmanSajid313/softspoken/releases"
+
+[project.gui-scripts]
+softspoken = "softspoken.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.22"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/softspoken"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
