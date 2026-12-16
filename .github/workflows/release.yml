@@ -13,10 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check tag matches pyproject version
+        id: version
         shell: pwsh
         run: |
           $v = (Select-String pyproject.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
           if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} != pyproject version $v" }
+          "version=$v" >> $env:GITHUB_OUTPUT
       - name: Set up
         shell: pwsh
         run: ./scripts/setup.ps1 -Dev -NoModel -NoShortcut -NoStart
@@ -35,7 +37,7 @@ jobs:
             dist/SHA256SUMS.txt
           generate_release_notes: true
           body: |
-            **Download `Softspoken-${{ github.ref_name }}-Setup.exe`** (per-user installer, no admin), or the portable zip.
+            **Download `Softspoken-${{ steps.version.outputs.version }}-Setup.exe`** (per-user installer, no admin), or the portable zip.
             On first start Softspoken downloads the speech model (~640 MB) once; after that it works fully offline.
 
             The installer is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info → Run anyway**.
