@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up (scripts\setup.ps1, as a user would)
+        shell: pwsh
+        run: ./scripts/setup.ps1 -Dev -NoModel -NoShortcut -NoStart
+      - name: Download VAD model (small) so chunker tests run
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force models | Out-Null
+          Invoke-WebRequest https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx -OutFile models/silero_vad.onnx
+      - name: Tests
+        shell: pwsh
+        run: .venv/Scripts/python.exe -m pytest -q -rs
